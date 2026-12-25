@@ -20,4 +20,23 @@ app.get('/notes',(req,res)=>{
     })
 })
 
+app.patch('/notes/:id',(req,res)=>{
+    const id=req.params.id;
+    const newDescription=req.body.description;
+
+    notes[ id ].description=newDescription;
+    res.status(200).json({
+        message:'notes updated successfully'
+    })
+})
+
+app.delete('/notes/:id',(req,res)=>{
+    const id=req.params.id;
+
+    delete notes[id];
+    res.status(200).json({
+        notes:'notes deleted sucessfully'
+    })
+})
+
 module.exports=app;
